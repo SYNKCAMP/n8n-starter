@@ -31,15 +31,15 @@ else
   # Two settings make n8n work behind the Codespaces address:
   # 1. N8N_PUSH_BACKEND=sse: the Codespaces proxy rewrites the WebSocket Origin header to localhost:5678,
   #    so n8n refuses live updates and shows "Connection lost". Server-sent events send no Origin header.
-  # 2. N8N_INSECURE_DISABLE_WEBHOOK_IFRAME_SANDBOX=true: n8n serves form pages in a sandbox with no origin.
+  # 2. N8N_INSECURE_DISABLE_FORM_HTML_SANDBOX=true: n8n serves form pages in a sandbox with no origin.
   #    The browser then sends the form without your GitHub sign-in cookie, and the Codespaces proxy blocks it
   #    ("Problem submitting response"). Without the sandbox, the form sends the cookie and reaches n8n.
-  #    The port stays private. The setting matters only for pages your own workflows serve.
+  #    The port stays private. The setting covers only the form pages your own workflows serve.
   docker run -d --name n8n --restart unless-stopped -p "${PORT}:5678" \
     -e GENERIC_TIMEZONE="Asia/Kolkata" -e TZ="Asia/Kolkata" \
     -e N8N_ENFORCE_SETTINGS_FILE_PERMISSIONS=true \
     -e WEBHOOK_URL="$BASE" -e N8N_EDITOR_BASE_URL="$BASE" -e N8N_PROXY_HOPS=1 \
-    -e N8N_PUSH_BACKEND=sse -e N8N_INSECURE_DISABLE_WEBHOOK_IFRAME_SANDBOX=true \
+    -e N8N_PUSH_BACKEND=sse -e N8N_INSECURE_DISABLE_FORM_HTML_SANDBOX=true \
     -v n8n_data:/home/node/.n8n "$IMAGE" >/dev/null
 fi
 
