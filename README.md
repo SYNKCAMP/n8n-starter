@@ -54,6 +54,7 @@ If n8n shows “Connection lost”, or a form shows “Problem submitting respon
 4. Type `docker rm -f n8n` and press Enter. The terminal prints `n8n`. This removes the n8n program only. Your workflows, tables and owner account stay.
 5. Type `bash .devcontainer/start-n8n.sh` and press Enter. After about 1 minute, the terminal says “n8n is ready”.
 6. Reload your n8n tab. Sign in with your owner account if n8n asks.
+7. If a form still shows “Problem submitting response”, your browser is showing an old copy of the form. Click in the form window and press Ctrl+Shift+R (Cmd+Shift+R on a Mac). Then fill in the form again.
 
 ## Your free Codespaces time
 
