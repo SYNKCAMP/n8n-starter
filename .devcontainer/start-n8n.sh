@@ -16,6 +16,8 @@ if ! docker info >/dev/null 2>&1; then
   exit 1
 fi
 
+# N8N_PUSH_BACKEND=sse: the Codespaces proxy rewrites the WebSocket Origin header to localhost:5678,
+# so n8n refuses live updates and shows "Connection lost". Server-sent events send no Origin header.
 # The address of n8n in your browser. In a Codespace, GitHub forwards port 5678 to an https address.
 if [ -n "${CODESPACE_NAME:-}" ]; then
   BASE="https://${CODESPACE_NAME}-${PORT}.${GITHUB_CODESPACES_PORT_FORWARDING_DOMAIN}/"
@@ -32,6 +34,7 @@ else
     -e GENERIC_TIMEZONE="Asia/Kolkata" -e TZ="Asia/Kolkata" \
     -e N8N_ENFORCE_SETTINGS_FILE_PERMISSIONS=true \
     -e WEBHOOK_URL="$BASE" -e N8N_EDITOR_BASE_URL="$BASE" -e N8N_PROXY_HOPS=1 \
+    -e N8N_PUSH_BACKEND=sse \
     -v n8n_data:/home/node/.n8n "$IMAGE" >/dev/null
 fi
 
