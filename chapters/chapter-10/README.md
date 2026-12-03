@@ -36,9 +36,9 @@ What you see: A “Language Models” panel opens with a search box.
 
 What you see: The sub-node opens. Its Credential box is empty.
 
-**Step 4.** Click “Connect to Groq”. Paste your key in API Key and click Save.
+**Step 4.** Click “Connect to Groq”. Paste your key in API Key and click Save. After the test message shows, close the dialog.
 
-What you see: The dialog says “Connection tested successfully”. Close it.
+What you see: The dialog says “Connection tested successfully”.
 
 **Step 5.** In the Model box, pick a model from the list, such as a Llama model.
 
@@ -56,9 +56,9 @@ What you see: The sub-node opens. The Credential box shows the button “Connect
 
 ![Way 2: connect Google Gemini, step 2](images/way-2-connect-google-gemini-2.png)
 
-**Step 3.** Click the Connect button. Keep the Host as it is. Paste your key in API Key and click Save.
+**Step 3.** Click the Connect button. Keep the Host as it is. Paste your key in API Key and click Save. After the test message shows, close the dialog.
 
-What you see: The dialog says “Connection tested successfully”. Close it.
+What you see: The dialog says “Connection tested successfully”.
 
 ![Way 2: connect Google Gemini, step 3](images/way-2-connect-google-gemini-3.png)
 
@@ -82,9 +82,9 @@ What you see: The sub-node opens.
 
 **Step 3.** Click “Connect to Ollama”. Change the Base URL to http://host.docker.internal:11434. Click Save, then Retry.
 
-What you see: The dialog says “Connection tested successfully”. If it asks “Close without saving?”, click Keep Editing, then Save.
+What you see: The dialog says “Connection tested successfully”.
 
-**Step 4.** Close the dialog. In the Model box, pick qwen2.5:7b.
+**Step 4.** Close the dialog. If n8n asks “Close without saving?”, click Keep Editing, click Save and close it again. In the Model box, pick qwen2.5:7b.
 
 What you see: The Model box shows qwen2.5:7b. If it shows “Error fetching options”, close the node and open it again.
 

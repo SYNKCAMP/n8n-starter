@@ -56,7 +56,17 @@ What you see: The node outputs the PDF’s text in a field named text.
 
 ![Build the workflow, step 4](images/build-the-workflow-4.png)
 
-**Step 5.** Add a Basic LLM Chain named Read values. Set Source for Prompt to Define below. Type this prompt, then hover over the box and click Expression: “Read the income certificate text below. Find the applicant's name, the annual family income and the date of issue. Copy each value exactly as it is written. Text: {{ $json.text }}” Turn on “Require Specific Output Format”. Click + under Output Parser and add Structured Output Parser. In JSON Example, type {"name": "Ravi Kumar", "income": "Rs 2,00,000", "issue_date": "1 March 2025"}. Click + under Model and add your model. With Gemini, pick Gemini Flash-Lite Latest.
+**Step 5.**
+
+1. Add a Basic LLM Chain and name it Read values.
+2. Set Source for Prompt to Define below.
+3. Type this prompt: “Read the income certificate text below. Find the applicant's name, the annual family income and the date of issue. Copy each value exactly as it is written. Text: {{ $json.text }}”
+4. Hover over the prompt box and click Expression.
+5. Turn on “Require Specific Output Format”.
+6. Click + under Output Parser and add Structured Output Parser.
+7. In JSON Example, type {"name": "Ravi Kumar", "income": "Rs 2,00,000", "issue_date": "1 March 2025"}.
+8. Click + under Model and add your model. With Gemini, pick Gemini Flash-Lite Latest.
+9. Click Execute step.
 
 What you see: The output shows name Meera S., the income and the date.
 

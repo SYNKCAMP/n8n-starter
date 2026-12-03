@@ -96,4 +96,4 @@ What you see: The second row shows status Rejected and check_result “Duplicate
 
 ![Test the repeat check, step 4](images/test-the-repeat-check-4.png)
 
-Not sent yet? guards against a double approval. Test it once: set a waiting ticket’s status to Sent by hand in the table, then approve its form. The run stops at Not sent yet?, and no second reply is saved.
+Not sent yet? guards against a double approval. Test it once: open the Help desk tickets table. Find a ticket with status Drafted whose form is still waiting. Double-click its status cell, type Sent and press Enter. Then approve its form. The run stops at Not sent yet?, and no second reply is saved.

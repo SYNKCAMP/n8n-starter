@@ -79,7 +79,7 @@ What you see: Each row shows a final status, such as Sent, Rejected or Needs a p
 | Ticket | What you may see | Why |
 |---|---|---|
 | Every ticket | Your ticket IDs are your own run numbers, such as GH-64, GH-66 and GH-67. Some numbers are skipped. | n8n numbers every run. Each Office approval run also takes a number. |
-| Every sent ticket | The reply may start with two greetings, such as “Dear Rohan Mehta, Dear Student,”. | The prompt bans only a greeting with a name, so the model may write “Dear Student”. Send reply then adds the name greeting before it. |
+| Every sent ticket | The reply may start with two greetings, such as “Dear Rohan Mehta, Dear Student,”. | The model may ignore the No greeting rule from chapter 12. Send reply then adds a second greeting with the student’s name. |
 | GH-1041 | You may reject the draft. | The draft may add a line that doesn’t answer Rohan, or an address the model made up. The checklist catches it. |
 | GH-1043 | The status is Needs a person, and check_result says “Failed check”. | The draft may warn “Never share your password or OTP”. The banned-phrase rule matches “share your password”, so a person checks the ticket. |
 | GH-1044 | The office shows Student services. category_ai shows Scholarship. The draft may say “[insert last date]”. | The routing rule writes the office. A person forwards the ticket and rejects a draft with a gap. |
@@ -97,8 +97,8 @@ What you see: Your browser saves the workflow as a JSON file.
 
 ![Keep a copy of your workflows, step 1](images/keep-a-copy-of-your-workflows-1.png)
 
-**Step 2.** Do the same for Office approval and Help desk errors.
+**Step 2.** Do the same for Office approval, Help desk errors, Feedback summary and Scholarship document check.
 
-What you see: You have three workflow files. You can import them into any n8n with “Import JSON”.
+What you see: You have five workflow files. They don’t hold the rows of your data tables. You can import them into any n8n with “Import JSON”.
 
 ![Keep a copy of your workflows, step 2](images/keep-a-copy-of-your-workflows-2.png)

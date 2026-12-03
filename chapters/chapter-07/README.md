@@ -60,6 +60,8 @@ What you see: The 17 new columns sit between id and createdAt. Scroll right to s
 
 ![Make the table, step 4](images/make-the-table-4.png)
 
+You can also change a value by hand. Double-click its cell in the table, type the new value and press Enter. Chapters 16 and 18 use this.
+
 A column name can’t have spaces. If you type Ticket ID, n8n shows “Invalid column name”. Start with a letter and use only letters, digits and underscores. The table has no “Received at” column, because createdAt already holds the time.
 
 ### Add the Add ticket row node

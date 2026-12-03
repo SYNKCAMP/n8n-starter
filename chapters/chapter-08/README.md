@@ -87,15 +87,15 @@ What you see: The six nodes read Office: Accounts, Office: Hostel, Office: Exams
 
 ![Add one office node for each route, step 5](images/add-one-office-node-for-each-route-5.png)
 
-**Step 6.** Click the + after Office: Accounts. Search for No Operation and pick “No Operation, do nothing”. Rename it Office chosen and close it. Drag from the output dot of each other office node to the input dot of Office chosen.
+**Step 6.** Click the + after Office: Accounts. Search for No Operation and pick “No Operation, do nothing”. Rename it Office chosen and close it. Drag from the output dot of each other office node to the input dot of Office chosen. If node names overlap, drag the nodes apart.
 
-What you see: Six lines meet at Office chosen. Drag nodes apart if their names overlap.
+What you see: Six lines meet at Office chosen.
 
 ![Add one office node for each route, step 6](images/add-one-office-node-for-each-route-6.png)
 
-**Step 7.** Click Execute under the canvas.
+**Step 7.** Click Execute under the canvas. Then double-click Office chosen.
 
-What you see: Only the Office: Accounts path turns green. Double-click Office chosen: its output shows 1 item with office set to Accounts office.
+What you see: Only the Office: Accounts path turns green. The output of Office chosen shows 1 item with office set to Accounts office.
 
 ![Add one office node for each route, step 7](images/add-one-office-node-for-each-route-7.png)
 
@@ -109,13 +109,13 @@ What you see: A small browser window opens with the form.
 
 ![Test the fallback route, step 1](images/test-the-fallback-route-1.png)
 
-**Step 2.** Submit the library card request from this chapter with Topic Other.
+**Step 2.** Fill the form: Full name Priya Nair, email priya.nair@greenhill.example.edu, roll number GH24EC017, Topic Other. Type this message: “I lost my library card. How do I get a new one?” Click Submit.
 
 What you see: Only the Fallback path turns green, through Office: Student services. Office chosen shows office set to Student services.
 
 ![Test the fallback route, step 2](images/test-the-fallback-route-2.png)
 
-**Step 3.** Pin Rohan’s item again for the next chapters. Submit his request once more, then click the pin icon on Help Desk form.
+**Step 3.** Pin Rohan’s item again for the next chapters. Click Execute under the canvas. Submit the form with Full name Rohan Mehta, email rohan.mehta@greenhill.example.edu, roll number GH23CS041, Topic Fees, and the message “I paid my hostel fee twice by UPI on 2 August. ₹42,500 left my account two times. Please refund one payment.” Then open Help Desk form and click the pin icon.
 
 What you see: The output panel of Help Desk form shows the pinned banner.
 

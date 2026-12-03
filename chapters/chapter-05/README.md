@@ -145,7 +145,9 @@ The start script also changes two n8n settings that a Codespace needs. Without t
 | 120 core-hours of free use each month | A Codespace with 2 cores uses 2 core-hours each hour. So you get 60 hours a month. If you use them up, GitHub stops your Codespace until next month. It doesn’t charge you, because you added no card. |
 | 15 GB of free storage each month | Keep one Codespace only. Delete any extra ones at github.com/codespaces. |
 | Stops after 120 idle minutes | n8n stops with it. Your workflows and tables stay. Open the Codespace again to go on. |
-| Deleted after 30 days without use | GitHub deletes the Codespace and your workflows with it. Export your workflows at the end of each chapter. Chapter 21 shows how. |
+| Deleted after 30 days without use | GitHub deletes the Codespace and your workflows with it. Export your workflows at the end of each chapter. The paragraph below this table shows how. |
+
+To export a workflow, open it. Click the … menu next to the workflow name and pick Export JSON. Your browser saves the workflow as a JSON file. The file holds the workflow only. It doesn’t hold the rows of your data tables.
 
 ### Stop your Codespace and come back later
 

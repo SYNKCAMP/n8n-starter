@@ -44,9 +44,9 @@ What you see: The Model box shows wrong-model. A red warning icon says the value
 
 ![See a permanent error, step 1](images/see-a-permanent-error-1.png)
 
-**Step 2.** Click Execute under the canvas.
+**Step 2.** Click Execute under the canvas. When Classify and draft turns red, open it to read the full error.
 
-What you see: Classify and draft turns red after about 15 seconds. A message says “The resource you are requesting could not be found”. The model sub-node shows “3 items total”. Open Classify and draft to read the full error. With Gemini, it says “models/wrong-model is not found”. With Ollama, it says “model ‘wrong-model’ not found”.
+What you see: Classify and draft turns red after about 15 seconds. A message says “The resource you are requesting could not be found”. The model sub-node shows “3 items total”. With Gemini, the full error says “models/wrong-model is not found”. With Ollama, it says “model ‘wrong-model’ not found”.
 
 ![See a permanent error, step 2](images/see-a-permanent-error-2.png)
 

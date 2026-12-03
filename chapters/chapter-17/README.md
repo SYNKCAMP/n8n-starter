@@ -50,7 +50,7 @@ What you see: The new message field replaces the old one. The other fields stay.
 
 ![Add Mask message, step 2](images/add-mask-message-2.png)
 
-**Step 3.** Right-click Help Desk form and click Unpin. Run the workflow and submit the before-masking message from this chapter, with Topic Fees and a new roll number.
+**Step 3.** Right-click Help Desk form and click Unpin. Click Execute under the canvas. Fill the form: Full name Rohan Mehta, email rohan.mehta@greenhill.example.edu, roll number GH23CS099, Topic Fees. Type this message: “My UTR is 412345678901. Call me on 98765 43210 or email rohan.m@greenhill.example.edu.” Click Submit. The new roll number keeps the repeat check from stopping the run.
 
 What you see: Mask message’s output reads “My UTR is [UTR]. Call me on [PHONE] or email [EMAIL]”.
 

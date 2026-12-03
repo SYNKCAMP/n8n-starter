@@ -14,9 +14,9 @@ Three routes lead to a person: an urgent ticket, a failed check and a long messa
 
 ### Add the urgent route and the failed-check route
 
-**Step 1.** Hover over the line between Classify and draft and Check draft. Add an If node. Drag urgent (under output) from the input panel into the first box. n8n sets the type to Boolean. Pick is true. Rename the node Urgent?.
+**Step 1.** Hover over the line between Classify and draft and Check draft. Add an If node. Drag urgent (under output) from the input panel into the first box. n8n sets the type to Boolean. Pick is true. Rename the node Urgent?. n8n joins its true output to Check draft. Hover over that line and click the bin icon. Then drag from the false output to Check draft.
 
-What you see: Urgent? has two outputs. n8n joins the true output to Check draft. Hover over that line and click the bin icon. Then drag from the false output to Check draft.
+What you see: Urgent? has two outputs. Only the false output joins Check draft.
 
 ![Add the urgent route and the failed-check route, step 1](images/add-the-urgent-route-and-the-failed-check-route-1.png)
 
@@ -46,7 +46,7 @@ What you see: Three lines meet at Needs a person.
 
 ![Add Needs a person, step 2](images/add-needs-a-person-2.png)
 
-**Step 3.** If Help Desk form is still pinned, right-click it and click Unpin. Run the workflow and submit GH-1042’s message with Topic Exams.
+**Step 3.** If Help Desk form is still pinned, right-click it and click Unpin. Click Execute under the canvas. Fill the form: Full name Sneha Kulkarni, email sneha.kulkarni@greenhill.example.edu, roll number GH24IT009, Topic Exams. Type this message: “My hall ticket for the 9 December exam is not on the portal. The exam is in 2 days.” Click Submit.
 
 What you see: Urgent? sends the item down the true output. The row shows Needs a person and “Urgent:” with the summary.
 
@@ -74,9 +74,9 @@ What you see: The workflow has two nodes.
 
 ![Make the error log, step 3](images/make-the-error-log-3.png)
 
-**Step 4.** Click Publish, then Publish in the dialog.
+**Step 4.** Click Publish, then Publish in the dialog. In the “Workflow published” dialog, click Got it.
 
-What you see: A dialog titled “Workflow published” opens. Click Got it. The button now reads Published.
+What you see: The button reads Published.
 
 ![Make the error log, step 4](images/make-the-error-log-4.png)
 
@@ -86,9 +86,9 @@ What you see: The dialog “Workflow settings for Greenhill help desk” opens.
 
 ![Make the error log, step 5](images/make-the-error-log-5.png)
 
-**Step 6.** Under “Error Workflow (to notify when this one errors)”, pick Help desk errors. Click Save.
+**Step 6.** Under “Error Workflow (to notify when this one errors)”, pick Help desk errors. Click Save. Then do the same in Office approval.
 
-What you see: The setting shows Help desk errors. Do the same in Office approval.
+What you see: The setting shows Help desk errors.
 
 ![Make the error log, step 6](images/make-the-error-log-6.png)
 
@@ -96,13 +96,13 @@ Publish Help desk errors before you pick it. Until then, the list shows it in gr
 
 ### Test the error workflow
 
-**Step 1.** In Greenhill help desk, change the model name to wrong-model, as in chapter 15. Close the node and open it again. Check that the Model box still shows wrong-model and the Publish button shows a yellow dot. Click Publish, then Publish in the dialog.
+**Step 1.** In Greenhill help desk, change the model name to wrong-model, as in chapter 15. Close the node and open it again. Check that the Model box still shows wrong-model and the Publish button shows a yellow dot. Click Publish, then Publish in the dialog. If a dialog says “You can now make calls to your production Form URL.”, click Got it.
 
-What you see: The button reads Published. If a dialog opens, it says “You can now make calls to your production Form URL.” Click Got it.
+What you see: The button reads Published.
 
 ![Test the error workflow, step 1](images/test-the-error-workflow-1.png)
 
-**Step 2.** Open Help Desk form, switch the URL view to Production URL, and open that address in a new tab. Submit any request.
+**Step 2.** Open Help Desk form, switch the URL view to Production URL, and open that address in a new tab. Submit a request with a name, email and roll number you haven’t used before.
 
 What you see: The form says “Request received” with a ticket number. The student doesn’t see the error. Tell the student answers the form before the AI step runs.
 
@@ -114,7 +114,7 @@ What you see: A row shows Greenhill help desk, Classify and draft, the error mes
 
 ![Test the error workflow, step 3](images/test-the-error-workflow-3.png)
 
-**Step 4.** Set the model back and publish again. In the ticket table, set the failed ticket’s status to Rejected.
+**Step 4.** Set the model back and publish again. Open the Help desk tickets table. Double-click the failed ticket’s status cell, type Rejected and press Enter.
 
 What you see: The Publish button loses its yellow dot. If the student sends the same request again, it won’t count as a repeat.
 

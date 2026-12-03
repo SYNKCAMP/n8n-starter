@@ -18,7 +18,7 @@ What you see: The n8n Form Trigger node opens. On the canvas, its name is “On 
 
 ![Add the form trigger, step 1](images/add-the-form-trigger-1.png)
 
-**Step 2.** Type the Form Title and the Form Description from the settings table above.
+**Step 2.** Type Greenhill Help Desk in Form Title. In Form Description, type: Send one request per form. The help desk replies within 1 working day.
 
 What you see: The two boxes show “Greenhill Help Desk” and the description.
 
@@ -36,7 +36,7 @@ What you see: The field shows Required Field turned on.
 
 ![Add the form trigger, step 4](images/add-the-form-trigger-4.png)
 
-**Step 5.** Add the other four fields the same way, in the order of the table above. Pick Email for College email and Textarea for Message.
+**Step 5.** Add the other four fields the same way, in this order: College email, Roll number, Topic and Message. Pick Email for College email and Textarea for Message.
 
 What you see: The list shows five fields. Each closed field shows its type, such as Email or Dropdown. Each has Required Field on.
 
