@@ -1,6 +1,6 @@
 # Chapter 10: Model calls: sending a request to a language model
 
-These are the steps from the “Build it: connect a model” section of chapter 10 in the synkup plan “Automate Everyday Work with AI”. Screenshots for these steps are coming soon. The steps below are complete without them.
+These are the steps from the “Build it: connect a model” section of chapter 10 in the synkup plan “Automate Everyday Work with AI”. This folder has screenshots for 7 of the 17 steps.
 
 When a step points to a table “above”, that table is in the same chapter of the plan.
 
@@ -52,15 +52,23 @@ What you see: Google shows the new key.
 
 **Step 2.** In n8n, click the + on the Model connector under Classify and draft. Search for Gemini and pick “Google Gemini Chat Model”.
 
-What you see: The sub-node opens. Its Credential box is empty.
+What you see: The sub-node opens. The Credential box shows the button “Connect to Google Gemini(PaLM) Api”.
+
+![Way 2: connect Google Gemini, step 2](images/way-2-connect-google-gemini-2.png)
 
 **Step 3.** Click the Connect button. Keep the Host as it is. Paste your key in API Key and click Save.
 
 What you see: The dialog says “Connection tested successfully”. Close it.
 
-**Step 4.** In the Model box, pick a Flash model from the list.
+![Way 2: connect Google Gemini, step 3](images/way-2-connect-google-gemini-3.png)
 
-What you see: The Model box shows the model name.
+**Step 4.** n8n fills in a model by itself. Click the Model box, type Flash-Lite Latest and pick “Gemini Flash-Lite Latest”.
+
+What you see: The Model box shows Gemini Flash-Lite Latest.
+
+![Way 2: connect Google Gemini, step 4](images/way-2-connect-google-gemini-4.png)
+
+Google retires older models for new users. Gemini 2.5 Flash, for example, fails with “no longer available to new users”. The names Flash-Lite Latest and Flash Latest always point to a current model. If a run fails with “This model is currently experiencing high demand”, wait a minute and click Execute again. You can also switch between Flash-Lite Latest and Flash Latest.
 
 ### Way 3: connect Ollama, only with n8n on your own laptop
 
@@ -84,20 +92,28 @@ n8n runs inside Docker, where localhost means the n8n package itself, not your l
 
 ### Run the workflow
 
-**Step 1.** Open the model sub-node. Click “Add Option” and pick Sampling Temperature. Set it to 0.2.
+**Step 1.** Open the model sub-node. Click “Add Option” and pick Sampling Temperature. It starts at 0.4. Change it to 0.2.
 
 What you see: The sub-node shows Sampling Temperature 0.2.
 
+![Run the workflow, step 1](images/run-the-workflow-1.png)
+
 **Step 2.** Click Execute under the canvas.
 
-What you see: Every node shows a green tick. Classify and draft shows 1 item.
+What you see: Each node on Rohan’s path, through Office: Accounts, shows a green tick. Classify and draft shows 1 item.
+
+![Run the workflow, step 2](images/run-the-workflow-2.png)
 
 **Step 3.** Open Classify and draft and look at the output panel.
 
-What you see: The text holds two lines: a category, such as Fees, and a draft reply for Rohan.
+What you see: The output has one field, text. It holds two lines: “Category: Fees” and a draft reply for Rohan.
+
+![Run the workflow, step 3](images/run-the-workflow-3.png)
 
 **Step 4.** Open the model sub-node and look at its output.
 
-What you see: It shows the tokens the call used. Ollama calls the field tokenUsageEstimate, for example promptTokens 135 and completionTokens 46.
+What you see: Under tokenUsage, it shows the tokens the call used, for example promptTokens 141 and completionTokens 112. Ollama calls the field tokenUsageEstimate.
+
+![Run the workflow, step 4](images/run-the-workflow-4.png)
 
 Run it three times and compare the drafts. The category should stay the same. The wording may change a little, even at temperature 0.2. The draft may also make up details, such as an office email address. Chapters 13 and 14 catch these.

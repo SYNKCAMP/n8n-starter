@@ -1,6 +1,6 @@
 # Chapter 19: Feedback summaries: themes from many replies
 
-These are the steps from the “Build it: a small feedback summary” section of chapter 19 in the synkup plan “Automate Everyday Work with AI”. Screenshots for these steps are coming soon. The steps below are complete without them.
+These are the steps from the “Build it: a small feedback summary” section of chapter 19 in the synkup plan “Automate Everyday Work with AI”. This folder has screenshots for 12 of the 12 steps.
 
 When a step points to a table “above”, that table is in the same chapter of the plan.
 
@@ -31,17 +31,25 @@ Build a separate workflow that finds themes in 10 replies, in batches of 5. The 
 
 What you see: The file holds a heading row and 10 replies.
 
+![Make the Course feedback table, step 1](images/make-the-course-feedback-table-1.png)
+
 **Step 2.** On the Data tables tab, click “Create data table”. Type Course feedback, pick “Import CSV”, and drop the file into the box.
 
 What you see: The box shows course_feedback.csv. “My CSV file contains a header row” is ticked.
+
+![Make the Course feedback table, step 2](images/make-the-course-feedback-table-2.png)
 
 **Step 3.** Click Create.
 
 What you see: The next dialog says “We found 2 columns and 10 rows”, with reply_id and reply as String.
 
+![Make the Course feedback table, step 3](images/make-the-course-feedback-table-3.png)
+
 **Step 4.** Click Create again.
 
 What you see: The table opens with 10 rows.
+
+![Make the Course feedback table, step 4](images/make-the-course-feedback-table-4.png)
 
 ### Build the workflow
 
@@ -49,33 +57,49 @@ What you see: The table opens with 10 rows.
 
 What you see: The canvas shows the manual trigger.
 
+![Build the workflow, step 1](images/build-the-workflow-1.png)
+
 **Step 2.** Add Data table “Get row(s)” for Course feedback. Turn on Return All. Rename it Get replies.
 
 What you see: The node will output 10 items, one for each reply.
+
+![Build the workflow, step 2](images/build-the-workflow-2.png)
 
 **Step 3.** Add an Edit Fields node. Add a field line with the value {{ $json.reply_id }}: {{ $json.reply }}. Rename it Make line.
 
 What you see: Each item gets a line such as “R-009: Lab 3 PCs take 5 minutes to start.”
 
+![Build the workflow, step 3](images/build-the-workflow-3.png)
+
 **Step 4.** Add Loop Over Items. Set Batch Size to 5.
 
-What you see: The node has two outputs: done at the top and loop below.
+What you see: The node has two outputs: done at the top and loop below. n8n also adds a node named Replace Me on the loop output. Click Replace Me and click the bin icon above it. n8n joins the loop output back to Loop Over Items. If nodes overlap, click Tidy Up, the last button under the canvas on the left.
 
-**Step 5.** On the loop output, add Aggregate. Keep “Individual Fields” and type line as the Input Field Name.
+![Build the workflow, step 4](images/build-the-workflow-4.png)
+
+**Step 5.** Hover over the line from loop back to Loop Over Items and click +. Add Aggregate. Keep “Individual Fields” and type line as the Input Field Name.
 
 What you see: Each batch becomes one item with a list of 5 lines.
 
-**Step 6.** Add a Basic LLM Chain after Aggregate. Paste the prompt from this chapter, and change {{ $json.replies }} to {{ $json.line }}. Connect your model. Rename it Find themes.
+![Build the workflow, step 5](images/build-the-workflow-5.png)
 
-What you see: Join Find themes back to the input of Loop Over Items.
+**Step 6.** Hover over the line from Aggregate back to Loop Over Items and click +. Add a Basic LLM Chain. Set Source for Prompt to Define below. Paste the prompt from this chapter, and change {{ $json.replies }} to {{ $json.line }}. Hover over the box and click Expression. Click + under Model and add your model. With Gemini, pick Gemini Flash-Lite Latest. Rename it Find themes.
 
-**Step 7.** On the done output, add Aggregate with the Input Field Name text. Rename it Collect themes. After it, add a Basic LLM Chain named Merge themes, with the merge prompt below.
+What you see: Find themes joins back to the input of Loop Over Items.
+
+![Build the workflow, step 6](images/build-the-workflow-6.png)
+
+**Step 7.** On the done output, add Aggregate with the Input Field Name text. Rename it Collect themes. After it, add a Basic LLM Chain named Merge themes, with the merge prompt below. Set it up like Find themes, with its own model.
 
 What you see: The done path has two nodes.
+
+![Build the workflow, step 7](images/build-the-workflow-7.png)
 
 **Step 8.** Click Execute under the canvas.
 
 What you see: Find themes runs twice, once for each batch. Merge themes runs once and returns one theme list.
+
+![Build the workflow, step 8](images/build-the-workflow-8.png)
 
 **The merge prompt**
 

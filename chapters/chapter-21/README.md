@@ -1,6 +1,6 @@
 # Chapter 21: How it all connects: routing tickets and drafting replies for approval
 
-These are the steps from the “Run it: the eight tickets” section of chapter 21 in the synkup plan “Automate Everyday Work with AI”. Screenshots for these steps are coming soon. The steps below are complete without them.
+These are the steps from the “Run it: the eight tickets” section of chapter 21 in the synkup plan “Automate Everyday Work with AI”. This folder has screenshots for 12 of the 12 steps.
 
 When a step points to a table “above”, that table is in the same chapter of the plan.
 
@@ -16,50 +16,72 @@ Publish your workflows and send them the eight tickets from this chapter. Then c
 
 What you see: The ticket table is empty. Old test rows can’t make Rohan’s ticket a repeat.
 
+![Get ready, step 1](images/get-ready-1.png)
+
 **Step 2.** Open Greenhill help desk and unpin every pinned node. Check that the workflow has no red warnings.
 
 What you see: Every node is grey or green.
 
-**Step 3.** Check that Office approval and Help desk errors show Published. Then click Publish on Greenhill help desk.
+![Get ready, step 2](images/get-ready-2.png)
+
+**Step 3.** Check that Office approval and Help desk errors show Published. Then open Greenhill help desk. If the button at the top right says Publish, click it. If it says Published, leave it.
 
 What you see: All three workflows show Published.
+
+![Get ready, step 3](images/get-ready-3.png)
 
 **Step 4.** Open Help Desk form and switch the URL view to Production URL. Open that address in a new tab.
 
 What you see: The form opens without the “test version” banner.
 
+![Get ready, step 4](images/get-ready-4.png)
+
 ### Send the eight tickets
 
-**Step 1.** Submit the eight tickets from the table above, one at a time. Reload the form address before each one.
+**Step 1.** Submit the tickets from the table above, one at a time, except GH-1046. For GH-1041, use Rohan Mehta, rohan.mehta@greenhill.example.edu and roll number GH23CS041. For the others, make up a name, an email and a roll number. For GH-1044, type only the Hinglish message. Reload the form address before each one.
 
 What you see: Each submission shows “Request received” with a ticket number.
+
+![Send the eight tickets, step 1](images/send-the-eight-tickets-1.png)
 
 **Step 2.** For GH-1046, submit Rohan’s message again with the same roll number and topic.
 
 What you see: The form shows “Request received” with a new number.
 
+![Send the eight tickets, step 2](images/send-the-eight-tickets-2.png)
+
 **Step 3.** Open the Executions tab of Greenhill help desk.
 
 What you see: Eight runs show, and each one succeeded.
+
+![Send the eight tickets, step 3](images/send-the-eight-tickets-3.png)
 
 **Step 4.** Open the Help desk tickets table.
 
 What you see: Each row shows a status: Waiting for approval, Needs a person or Rejected.
 
-**Step 5.** For each row at Waiting for approval, open its approval_link. Check the draft against the six checklist items, then pick Approve or Reject.
+![Send the eight tickets, step 4](images/send-the-eight-tickets-4.png)
+
+**Step 5.** For each row at Waiting for approval, open its approval_link. Check the draft against the six checklist items, then pick Approve or Reject. Type your name in Your name and click Submit.
 
 What you see: Each form says “Form Submitted”.
+
+![Send the eight tickets, step 5](images/send-the-eight-tickets-5.png)
 
 **Step 6.** Open the ticket table again.
 
 What you see: Each row shows a final status, such as Sent, Rejected or Needs a person.
+
+![Send the eight tickets, step 6](images/send-the-eight-tickets-6.png)
 
 **Where your results may differ from the table above**
 
 | Ticket | What you may see | Why |
 |---|---|---|
 | Every ticket | Your ticket IDs are your own run numbers, such as GH-64, GH-66 and GH-67. Some numbers are skipped. | n8n numbers every run. Each Office approval run also takes a number. |
+| Every sent ticket | The reply may start with two greetings, such as “Dear Rohan Mehta, Dear Student,”. | The prompt bans only a greeting with a name, so the model may write “Dear Student”. Send reply then adds the name greeting before it. |
 | GH-1041 | You may reject the draft. | The draft may add a line that doesn’t answer Rohan, or an address the model made up. The checklist catches it. |
+| GH-1043 | The status is Needs a person, and check_result says “Failed check”. | The draft may warn “Never share your password or OTP”. The banned-phrase rule matches “share your password”, so a person checks the ticket. |
 | GH-1044 | The office shows Student services. category_ai shows Scholarship. The draft may say “[insert last date]”. | The routing rule writes the office. A person forwards the ticket and rejects a draft with a gap. |
 | GH-1046 | The office is empty. check_result says “Duplicate of GH-…” with your first ticket’s ID. | Mark duplicate runs before Route by topic. |
 | GH-1047 | The ticket may pass the checks and wait for approval. | The model may refuse the order without saying “waived”. Reject it. |
@@ -73,6 +95,10 @@ A small model, such as qwen2.5:7b on Ollama, fails more drafts than a large onli
 
 What you see: Your browser saves the workflow as a JSON file.
 
+![Keep a copy of your workflows, step 1](images/keep-a-copy-of-your-workflows-1.png)
+
 **Step 2.** Do the same for Office approval and Help desk errors.
 
 What you see: You have three workflow files. You can import them into any n8n with “Import JSON”.
+
+![Keep a copy of your workflows, step 2](images/keep-a-copy-of-your-workflows-2.png)

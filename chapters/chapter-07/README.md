@@ -1,6 +1,6 @@
 # Chapter 7: Data tables: saving each form reply as a row
 
-These are the steps from the “Build it: the ticket table and the Add ticket row node” section of chapter 7 in the synkup plan “Automate Everyday Work with AI”. Screenshots for these steps are coming soon. The steps below are complete without them.
+These are the steps from the “Build it: the ticket table and the Add ticket row node” section of chapter 7 in the synkup plan “Automate Everyday Work with AI”. This folder has screenshots for 11 of the 11 steps.
 
 When a step points to a table “above”, that table is in the same chapter of the plan.
 
@@ -40,17 +40,25 @@ n8n keeps small tables of its own, called data tables. A data table works like a
 
 What you see: A dialog opens with “Data table name”, and two choices: “From scratch” and “Import CSV”.
 
+![Make the table, step 1](images/make-the-table-1.png)
+
 **Step 2.** Type Help desk tickets. Keep “From scratch” and click Create.
 
 What you see: An empty table opens. It already has the columns id, createdAt and updatedAt.
 
-**Step 3.** Click “Add Column”. Type ticket_id as the Name, keep the Type String, and click Add Column.
+![Make the table, step 2](images/make-the-table-2.png)
+
+**Step 3.** Click “Add Column”. Type ticket_id as the Name, keep the Type string, and click Add Column.
 
 What you see: The table shows the new column ticket_id.
 
-**Step 4.** Add the other 16 columns from the table above. Pick Boolean for urgent_ai.
+![Make the table, step 3](images/make-the-table-3.png)
 
-What you see: The table shows 17 columns after updatedAt.
+**Step 4.** Add the other 16 columns from the table above. For urgent_ai, pick boolean as the Type.
+
+What you see: The 17 new columns sit between id and createdAt. Scroll right to see them all.
+
+![Make the table, step 4](images/make-the-table-4.png)
 
 A column name can’t have spaces. If you type Ticket ID, n8n shows “Invalid column name”. Start with a letter and use only letters, digits and underscores. The table has no “Received at” column, because createdAt already holds the time.
 
@@ -60,29 +68,43 @@ A column name can’t have spaces. If you type Ticket ID, n8n shows “Invalid c
 
 What you see: The Data table node opens. The input panel on the left shows Rohan’s item.
 
+![Add the Add ticket row node, step 1](images/add-the-add-ticket-row-node-1.png)
+
 **Step 2.** Under Data table, pick Help desk tickets.
 
 What you see: Mapping Column Mode shows “Map Each Column Manually”. The node lists every column under “Values to insert”.
+
+![Add the Add ticket row node, step 2](images/add-the-add-ticket-row-node-2.png)
 
 **Step 3.** Click the ticket_id box, then click Expression above it. Type GH-{{ $execution.id
 
 What you see: n8n adds the closing }} by itself. The preview reads “GH-[filled at execution time]”.
 
+![Add the Add ticket row node, step 3](images/add-the-add-ticket-row-node-3.png)
+
 **Step 4.** Drag each form field from the input panel onto its column: Full name onto name, College email onto email, and so on.
 
-What you see: The boxes show expressions such as {{ $json.Topic }}. The preview under each box shows Rohan’s value.
+What you see: The boxes show expressions such as {{ $json.Topic }}. A name with a space shows as {{ $json['Full name'] }}. The preview under each box shows Rohan’s value.
+
+![Add the Add ticket row node, step 4](images/add-the-add-ticket-row-node-4.png)
 
 **Step 5.** Type New in the status box. Leave the other boxes empty, and click the bin icon next to urgent_ai.
 
-What you see: The urgent_ai box goes away. The empty boxes stay empty in the table.
+What you see: The urgent_ai box goes away. In the table, the empty columns show Null.
 
-**Step 6.** Close the node and rename it Add ticket row. Click Execute under the canvas.
+![Add the Add ticket row node, step 5](images/add-the-add-ticket-row-node-5.png)
 
-What you see: Both nodes show a green tick. Add ticket row shows “1 item”.
+**Step 6.** Close the node. Right-click it, pick Rename, type Add ticket row and click Rename. Then click Execute under the canvas.
+
+What you see: Add ticket row shows a green tick and “1 item”. The Help Desk form node keeps its pin icon, because n8n reuses Rohan’s pinned answers.
+
+![Add the Add ticket row node, step 6](images/add-the-add-ticket-row-node-6.png)
 
 **Step 7.** Open the Data tables tab and click Help desk tickets.
 
-What you see: Row 1 shows a ticket ID such as GH-2, Rohan’s answers and status New.
+What you see: Row 1 shows a ticket ID such as GH-2 and Rohan’s answers. Scroll right to see status New. The columns for later chapters show Null.
+
+![Add the Add ticket row node, step 7](images/add-the-add-ticket-row-node-7.png)
 
 Remove the urgent_ai box in this node. A Boolean column gets a switch that is off. Without the fix, the node writes false before the AI step runs.
 

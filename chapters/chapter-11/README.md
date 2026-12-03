@@ -1,6 +1,6 @@
 # Chapter 11: JSON replies: structured output the next step can read
 
-These are the steps from the “Build it: make the model reply in JSON” section of chapter 11 in the synkup plan “Automate Everyday Work with AI”. Screenshots for these steps are coming soon. The steps below are complete without them.
+These are the steps from the “Build it: make the model reply in JSON” section of chapter 11 in the synkup plan “Automate Everyday Work with AI”. This folder has screenshots for 5 of the 5 steps.
 
 When a step points to a table “above”, that table is in the same chapter of the plan.
 
@@ -16,21 +16,31 @@ Turn on the output format in Classify and draft, and give it Ananya’s four key
 
 What you see: On the canvas, a second connector shows under the node: Output Parser.
 
+![Add the Structured Output Parser, step 1](images/add-the-structured-output-parser-1.png)
+
 **Step 2.** Click the + on the Output Parser connector. Pick “Structured Output Parser”.
 
-What you see: The parser sub-node opens.
+What you see: A list of three output parsers opens. After you pick one, the Structured Output Parser sub-node opens.
 
-**Step 3.** Set Schema Type to “Generate From JSON Example”. Paste the example from the box below into the JSON Example box.
+![Add the Structured Output Parser, step 2](images/add-the-structured-output-parser-2.png)
+
+**Step 3.** Schema Type already shows “Generate From JSON Example”. Click in the JSON Example box and select all the sample text. Paste the example from the box below over it.
 
 What you see: The box shows the four keys.
+
+![Add the Structured Output Parser, step 3](images/add-the-structured-output-parser-3.png)
 
 **Step 4.** Open Classify and draft. In the System chat message, delete the last sentence, which asks for two lines.
 
 What you see: The system message ends with the sentence about the reset page.
 
+![Add the Structured Output Parser, step 4](images/add-the-structured-output-parser-4.png)
+
 **Step 5.** Click Execute under the canvas. Open Classify and draft.
 
 What you see: The output panel shows output, with four fields inside: category, urgent, summary and draft_reply.
+
+![Add the Structured Output Parser, step 5](images/add-the-structured-output-parser-5.png)
 
 **The JSON example to paste**
 

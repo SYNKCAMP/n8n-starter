@@ -1,6 +1,6 @@
 # Chapter 5: No-code tools: building with n8n and choosing a tool
 
-These are the steps from the “Build it: open your own n8n in GitHub Codespaces” section of chapter 5 in the synkup plan “Automate Everyday Work with AI”. Screenshots for these steps are coming soon. The steps below are complete without them.
+These are the steps from the “Build it: open your own n8n in GitHub Codespaces” section of chapter 5 in the synkup plan “Automate Everyday Work with AI”. This folder has screenshots for 20 of the 20 steps.
 
 When a step points to a table “above”, that table is in the same chapter of the plan.
 
@@ -28,13 +28,19 @@ synkup shares a starter project on GitHub. When you open it in a Codespace, the 
 
 What you see: The GitHub sign-up page opens.
 
+![Create a free GitHub account, step 1](images/create-a-free-github-account-1.png)
+
 **Step 2.** Follow the prompts. Type your email, a password and a username, and pick your country.
 
 What you see: GitHub asks you to verify your email address.
 
+![Create a free GitHub account, step 2](images/create-a-free-github-account-2.png)
+
 **Step 3.** Open the email from GitHub and verify your address as it asks.
 
-What you see: GitHub opens your dashboard. Your username shows at the top right.
+What you see: GitHub opens your dashboard. It says “Welcome to GitHub,” and your username.
+
+![Create a free GitHub account, step 3](images/create-a-free-github-account-3.png)
 
 Use an email you check, such as your college email. GitHub sends sign-in codes there. GitHub strongly recommends two-factor authentication (2FA: a password plus a code from an app on your phone). Turn it on when GitHub asks.
 
@@ -44,51 +50,93 @@ Use an email you check, such as your college email. GitHub sends sign-in codes t
 
 What you see: Your settings open. A list of sections shows on the left.
 
+![Give your Codespace more idle time, step 1](images/give-your-codespace-more-idle-time-1.png)
+
 **Step 2.** In the list, under “Code, planning, and automation”, click Codespaces.
 
 What you see: The Codespaces settings open.
 
+![Give your Codespace more idle time, step 2](images/give-your-codespace-more-idle-time-2.png)
+
 **Step 3.** Under “Default idle timeout”, type 120 and click Save.
 
-What you see: The box shows 120 minutes.
+What you see: A blue bar at the top says “Your idle timeout has been updated.”
 
-Do this before you create the Codespace. GitHub stops a Codespace after 30 idle minutes by default. Clicks in the n8n tab don’t count as activity, so a long build could stop halfway. With 120 minutes, it waits 2 hours.
+![Give your Codespace more idle time, step 3](images/give-your-codespace-more-idle-time-3.png)
+
+Do this before you create the Codespace, because the setting applies only to new ones. GitHub stops a Codespace after 30 idle minutes by default. Clicks in the n8n tab don’t count as activity, so a long build could stop halfway. With 120 minutes, it waits 2 hours.
 
 ### Open your Codespace
 
 **Step 1.** Open https://github.com/SYNKCAMP/n8n-starter. Click the green Code button, then the Codespaces tab.
 
-What you see: The tab says you have no codespaces yet. A line at the bottom says who pays: it names your own username.
+What you see: The tab says “No codespaces”. The line at the bottom says “Codespace usage for this repository is paid for by” and your own username.
 
-**Step 2.** Click “Create codespace on main”. In some layouts it is a + button.
+![Open your Codespace, step 1](images/open-your-codespace-1.png)
 
-What you see: A new tab opens and says it is setting up your codespace. After 1 or 2 minutes, a code editor opens with the starter’s README.
+**Step 2.** Click “Create codespace on main”.
 
-**Step 3.** Wait for the start script. Open the TERMINAL tab at the bottom of the editor to watch it.
+What you see: A new tab opens with a code editor, VS Code. While GitHub builds your Codespace, a blue button at the bottom left says “Opening Remote…”. This takes 2 to 3 minutes.
 
-What you see: The first start downloads n8n, about 2.2 GB, onto GitHub’s computer. It takes 3 to 5 minutes. Then the script prints “n8n is ready” and your n8n address.
+![Open your Codespace, step 2](images/open-your-codespace-2.png)
 
-**Step 4.** Click “Open in Browser” in the message about port 5678. If you missed it, open the PORTS tab and click the globe icon in the n8n row.
+**Step 3.** If the editor asks “Do you trust the authors of the files in this folder?”, click “Trust Folder & Continue”.
 
-What you see: A new browser tab opens with the page “Set up owner account”. Its address ends with -5678.app.github.dev.
+What you see: The editor shows the starter’s folders on the left and its README in the middle.
 
-**Step 5.** Fill in your email, first name, last name and a password, then go on.
+![Open your Codespace, step 3](images/open-your-codespace-3.png)
 
-What you see: n8n opens the n8n Assistant page.
+**Step 4.** Wait while the start script downloads and starts n8n. The TERMINAL panel at the bottom says “Running postStartCommand…”.
 
-**Step 6.** Click “Set up later in Settings”.
+What you see: After 1 to 5 minutes, the terminal says “Done”. A new tab opens by itself with the page “Set up owner account”. If that tab shows an error page, wait a minute and reload it.
 
-What you see: The home page says “Let’s build your first automation”, with two cards.
+![Open your Codespace, step 4](images/open-your-codespace-4.png)
 
-**Step 7.** Click “Build a workflow”.
+**Step 5.** If no new tab opened, click the PORTS tab at the bottom. Point at the address in the n8n (5678) row and click the globe icon.
+
+What you see: A new tab opens with the page “Set up owner account”. Its address ends with -5678.app.github.dev.
+
+![Open your Codespace, step 5](images/open-your-codespace-5.png)
+
+**Step 6.** Fill in your email, first name, last name and a password. Click Next.
+
+What you see: n8n asks “Customize n8n to you”, with five questions.
+
+![Open your Codespace, step 6](images/open-your-codespace-6.png)
+
+**Step 7.** Click “Get started”. You can leave the questions empty.
+
+What you see: n8n offers “Get paid features for free (forever)” and asks for your email.
+
+![Open your Codespace, step 7](images/open-your-codespace-7.png)
+
+**Step 8.** Click Skip.
+
+What you see: The page “Build and debug faster with the n8n Assistant” opens.
+
+![Open your Codespace, step 8](images/open-your-codespace-8.png)
+
+**Step 9.** Click “Set up later in Settings”.
+
+What you see: The home page says “Let’s build your first automation”, with two cards: Build an agent and Build a workflow.
+
+![Open your Codespace, step 9](images/open-your-codespace-9.png)
+
+**Step 10.** Click “Build a workflow”. If a tip says “Talk to your agents here”, click Got it.
 
 What you see: An empty canvas opens with a large + button that says “Add first step…”.
 
-**Step 8.** Click “My workflow” at the top left. Type Greenhill help desk and press Enter.
+![Open your Codespace, step 10](images/open-your-codespace-10.png)
 
-What you see: The new name shows at the top. A Publish button shows at the top right, and an Execute button under the canvas.
+**Step 11.** Click “My workflow” at the top left. Type Greenhill help desk and press Enter.
+
+What you see: The new name shows at the top. A Publish button shows at the top right.
+
+![Open your Codespace, step 11](images/open-your-codespace-11.png)
 
 Bookmark the n8n tab. Only you can open this address, while you are signed in to GitHub. The form tabs in later chapters open in your browser too, so they work the same way.
+
+The start script also changes two n8n settings that a Codespace needs. Without them, n8n shows “Connection lost”, and forms show “Problem submitting response”. The starter project’s README explains both under “What the start script sets up for you”. You don’t need to change anything.
 
 **Your free Codespaces time**
 
@@ -103,15 +151,21 @@ Bookmark the n8n tab. Only you can open this address, while you are signed in to
 
 **Step 1.** When you finish, open github.com/codespaces. Click the … next to your Codespace and pick “Stop codespace”.
 
-What you see: The Codespace shows as stopped. It uses no free hours while it is stopped.
+What you see: A message at the top says the Codespace stopped. Its row shows “Last used” instead of Active. It uses no free hours while it is stopped.
 
-**Step 2.** Next time, open github.com/codespaces and click your Codespace’s name.
+![Stop your Codespace and come back later, step 1](images/stop-your-codespace-and-come-back-later-1.png)
+
+**Step 2.** Next time, open github.com/codespaces and click your Codespace’s name. A new tab opens. If it says “Codespace is stopped”, click “Restart codespace”.
 
 What you see: The editor opens. The start script runs again and prints “n8n is ready” within about 1 minute.
 
+![Stop your Codespace and come back later, step 2](images/stop-your-codespace-and-come-back-later-2.png)
+
 **Step 3.** Open your bookmarked n8n tab.
 
-What you see: n8n asks you to sign in. Use the email and password from your owner account. Your workflows and tables are all there.
+What you see: Your workflows and tables are all there. If n8n asks you to sign in, use the email and password from your owner account.
+
+![Stop your Codespace and come back later, step 3](images/stop-your-codespace-and-come-back-later-3.png)
 
 The owner account lives in your n8n only. n8n doesn’t send it anywhere. If you forget the password, you can reset n8n from the terminal. The n8n docs on user management show how.
 
