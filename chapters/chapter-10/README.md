@@ -1,0 +1,103 @@
+# Chapter 10: Model calls: sending a request to a language model
+
+These are the steps from the “Build it: connect a model” section of chapter 10 in the synkup plan “Automate Everyday Work with AI”. Screenshots for these steps are coming soon. The steps below are complete without them.
+
+When a step points to a table “above”, that table is in the same chapter of the plan.
+
+[Back to the starter project](../../README.md)
+
+## Build it: connect a model
+
+Connect a chat model to Classify and draft. Then run the whole workflow on Rohan’s request.
+
+Pick one of three ways. Way 1 and way 2 use an online model with a free API key. An API key is a secret code that lets your n8n use the provider’s model. Way 3 runs a model on your own laptop, with no key. It works only with n8n in Docker Desktop on that laptop, the optional path in chapter 5. A Codespace is too small to run a model.
+
+**Three ways to connect a model**
+
+| Way | What you need | What to know |
+|---|---|---|
+| 1. Groq (online) | A free Groq account and an API key from console.groq.com. | The free plan limits how many calls you make each minute. It is enough for this plan. |
+| 2. Google Gemini (online) | A Google account and a free API key from Google AI Studio. | The free plan limits calls each minute and each day. Google may use free-plan prompts to improve its models. |
+| 3. Ollama (only with n8n on your own laptop) | Ollama from ollama.com, the model qwen2.5:7b (4.7 GB), and about 8 GB of free memory. | Nothing leaves your laptop. Each call takes 5 to 15 seconds. Smaller models break the JSON format in chapter 11. |
+
+Check each provider’s free-plan limits on its own site before you start. The limits change. The masked message in chapter 17 is the only ticket text that reaches an online model.
+
+### Way 1: connect Groq
+
+**Step 1.** Sign in at console.groq.com. Open API Keys, create a key, and copy it.
+
+What you see: Groq shows the key once. Keep it somewhere safe.
+
+**Step 2.** In n8n, open the workflow. Click the + on the Model connector under Classify and draft.
+
+What you see: A “Language Models” panel opens with a search box.
+
+**Step 3.** Search for Groq and pick “Groq Chat Model”.
+
+What you see: The sub-node opens. Its Credential box is empty.
+
+**Step 4.** Click “Connect to Groq”. Paste your key in API Key and click Save.
+
+What you see: The dialog says “Connection tested successfully”. Close it.
+
+**Step 5.** In the Model box, pick a model from the list, such as a Llama model.
+
+What you see: The Model box shows the model name.
+
+### Way 2: connect Google Gemini
+
+**Step 1.** Sign in at aistudio.google.com. Create an API key and copy it.
+
+What you see: Google shows the new key.
+
+**Step 2.** In n8n, click the + on the Model connector under Classify and draft. Search for Gemini and pick “Google Gemini Chat Model”.
+
+What you see: The sub-node opens. Its Credential box is empty.
+
+**Step 3.** Click the Connect button. Keep the Host as it is. Paste your key in API Key and click Save.
+
+What you see: The dialog says “Connection tested successfully”. Close it.
+
+**Step 4.** In the Model box, pick a Flash model from the list.
+
+What you see: The Model box shows the model name.
+
+### Way 3: connect Ollama, only with n8n on your own laptop
+
+**Step 1.** Install Ollama from ollama.com. In a terminal, type ollama pull qwen2.5:7b and press Enter.
+
+What you see: The terminal downloads 4.7 GB and prints “success”.
+
+**Step 2.** In n8n, click the + on the Model connector under Classify and draft. Search for Ollama and pick “Ollama Chat Model”.
+
+What you see: The sub-node opens.
+
+**Step 3.** Click “Connect to Ollama”. Change the Base URL to http://host.docker.internal:11434. Click Save, then Retry.
+
+What you see: The dialog says “Connection tested successfully”. If it asks “Close without saving?”, click Keep Editing, then Save.
+
+**Step 4.** Close the dialog. In the Model box, pick qwen2.5:7b.
+
+What you see: The Model box shows qwen2.5:7b. If it shows “Error fetching options”, close the node and open it again.
+
+n8n runs inside Docker, where localhost means the n8n package itself, not your laptop. The address host.docker.internal reaches your laptop from inside Docker. So the default Base URL, http://localhost:11434, fails with “Couldn’t connect with these settings”.
+
+### Run the workflow
+
+**Step 1.** Open the model sub-node. Click “Add Option” and pick Sampling Temperature. Set it to 0.2.
+
+What you see: The sub-node shows Sampling Temperature 0.2.
+
+**Step 2.** Click Execute under the canvas.
+
+What you see: Every node shows a green tick. Classify and draft shows 1 item.
+
+**Step 3.** Open Classify and draft and look at the output panel.
+
+What you see: The text holds two lines: a category, such as Fees, and a draft reply for Rohan.
+
+**Step 4.** Open the model sub-node and look at its output.
+
+What you see: It shows the tokens the call used. Ollama calls the field tokenUsageEstimate, for example promptTokens 135 and completionTokens 46.
+
+Run it three times and compare the drafts. The category should stay the same. The wording may change a little, even at temperature 0.2. The draft may also make up details, such as an office email address. Chapters 13 and 14 catch these.
