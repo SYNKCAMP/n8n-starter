@@ -113,6 +113,8 @@ What you see: Find themes runs twice, once for each batch. Merge themes runs onc
 |---|---|
 | Prompt | You merge theme lists from course feedback. Each list below came from one batch of replies. Join themes with the same meaning and add up their counts. Keep one quote for each theme, with its reply number. Return only JSON with the keys theme, count, quote, reply_number and translation. Theme lists: {{ $json.text }} |
 
+If Find themes or Merge themes fails with 429, wait a minute and click Execute again. Chapter 10 explains this error.
+
 Then open Merge themes and do the spot check on its output. Pick 3 replies at random. Check that each one fits a theme, and that each quote matches its reply word for word.
 
 In tests, the spot check found three mistakes. A quote with reply number R-102 was really a translation of R-058. A lab theme said 4 replies where 3 fit. Two slide themes stayed apart. With batches of 5, the model also gave each reply its own theme.

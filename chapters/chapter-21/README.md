@@ -74,6 +74,8 @@ What you see: Each row shows a final status, such as Sent, Rejected or Needs a p
 
 ![Send the eight tickets, step 6](images/send-the-eight-tickets-6.png)
 
+Wait about 30 seconds between tickets. Classify and draft retries a 429 error three times by itself. If the run still fails, wait a minute. Set that ticket’s status to Rejected, as in chapter 18. Then submit it again. Chapter 10 explains the error.
+
 **Where your results may differ from the table above**
 
 | Ticket | What you may see | Why |

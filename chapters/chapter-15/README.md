@@ -56,4 +56,4 @@ What you see: Every node shows a green tick.
 
 ![See a permanent error, step 3](images/see-a-permanent-error-3.png)
 
-All three tries failed in the same way, because a wrong model name is a permanent error. The model sub-node shows 3 runs. Retries waited 10 seconds and fixed nothing. A timeout or status 429 is different. The second or third try often works.
+All three tries failed in the same way, because a wrong model name is a permanent error. The model sub-node shows 3 runs. Retries waited 10 seconds and fixed nothing. A timeout or status 429 is different. The second or third try often works. If a 429 stays after three tries, wait a minute and run again, or pick another model, as chapter 10 shows.

@@ -68,7 +68,7 @@ What you see: The Model box shows Gemini Flash-Lite Latest.
 
 ![Way 2: connect Google Gemini, step 4](images/way-2-connect-google-gemini-4.png)
 
-Google retires older models for new users. Gemini 2.5 Flash, for example, fails with “no longer available to new users”. The names Flash-Lite Latest and Flash Latest always point to a current model. If a run fails with “This model is currently experiencing high demand”, wait a minute and click Execute again. You can also switch between Flash-Lite Latest and Flash Latest.
+Google retires older models for new users. Gemini 2.5 Flash, for example, fails with “no longer available to new users”. The names Flash-Lite Latest and Flash Latest always point to a current model. If a run fails with “This model is currently experiencing high demand”, fix it as for a 429 error. The note under “Run the workflow” shows how.
 
 ### Way 3: connect Ollama, only with n8n on your own laptop
 
@@ -115,5 +115,7 @@ What you see: The output has one field, text. It holds two lines: “Category: F
 What you see: Under tokenUsage, it shows the tokens the call used, for example promptTokens 141 and completionTokens 112. Ollama calls the field tokenUsageEstimate.
 
 ![Run the workflow, step 4](images/run-the-workflow-4.png)
+
+If a run fails with an error that mentions 429 or “too many requests”, you have hit the free plan’s limit. Wait a minute and click Execute again. If the error comes back, you may have used up the day’s limit. Pick another model in the Model box, or try again the next day. With Gemini, switch between Flash-Lite Latest and Flash Latest.
 
 Run it three times and compare the drafts. The category should stay the same. The wording may change a little, even at temperature 0.2. The draft may also make up details, such as an office email address. Chapters 13 and 14 catch these.
