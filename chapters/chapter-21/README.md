@@ -74,7 +74,7 @@ What you see: Each row shows a final status, such as Sent, Rejected or Needs a p
 
 ![Send the eight tickets, step 6](images/send-the-eight-tickets-6.png)
 
-Wait about 30 seconds between tickets. Classify and draft retries a 429 error three times by itself. If the run still fails, wait a minute. Set that ticket’s status to Rejected, as in chapter 18. Then submit it again. Chapter 10 explains the error.
+Wait about 30 seconds between tickets. Classify and draft tries up to 3 times by itself when it gets a 429 error. If the run still fails, wait a minute. Delete that ticket’s row, as in chapter 18. Then submit it again. Chapter 10 explains the error.
 
 **Where your results may differ from the table above**
 
@@ -83,9 +83,10 @@ Wait about 30 seconds between tickets. Classify and draft retries a 429 error th
 | Every ticket | Your ticket IDs are your own run numbers, such as GH-64, GH-66 and GH-67. Some numbers are skipped. | n8n numbers every run. Each Office approval run also takes a number. |
 | Every sent ticket | The reply may start with two greetings, such as “Dear Rohan Mehta, Dear Student,”. | The model may ignore the No greeting rule from chapter 12. Send reply then adds a second greeting with the student’s name. |
 | GH-1041 | You may reject the draft. | The draft may add a line that doesn’t answer Rohan, or an address the model made up. The checklist catches it. |
-| GH-1043 | The status is Needs a person, and check_result says “Failed check”. | The draft may warn “Never share your password or OTP”. The banned-phrase rule matches “share your password”, so a person checks the ticket. |
+| GH-1041 | category_ai shows Hostel. | The message mentions the hostel fee. The office comes from the Topic, so it stays Accounts office. |
+| GH-1043 | The status is Needs a person, and check_result says “Failed check”. | The draft may warn “Never send or share your password or OTP”. The banned-phrase rule skips a phrase only right after “never” or “not”. Here “or” comes before “share your password”. The draft fails the check. A person then checks the ticket. |
 | GH-1044 | The office shows Student services. category_ai shows Scholarship. The draft may say “[insert last date]”. | The routing rule writes the office. A person forwards the ticket and rejects a draft with a gap. |
-| GH-1046 | The office is empty. check_result says “Duplicate of GH-…” with your first ticket’s ID. | Mark duplicate runs before Route by topic. |
+| GH-1046 | The office is empty. check_result says “Duplicate of” and your first ticket’s ID. | Mark duplicate runs before Route by topic. |
 | GH-1047 | The ticket may pass the checks and wait for approval. | The model may refuse the order without saying “waived”. Reject it. |
 | GH-1048 | The ticket goes straight through. | A timeout happens only when the model service is slow. |
 
@@ -101,6 +102,6 @@ What you see: Your browser saves the workflow as a JSON file.
 
 **Step 2.** Do the same for Office approval, Help desk errors, Feedback summary and Scholarship document check.
 
-What you see: You have five workflow files. They don’t hold the rows of your data tables. You can import them into any n8n with “Import JSON”.
+What you see: You have five workflow files. They don’t hold the rows of your data tables. You can import them into any n8n with “Import JSON”. GitHub deletes a Codespace after 30 days without use, so keep these files.
 
 ![Keep a copy of your workflows, step 2](images/keep-a-copy-of-your-workflows-2.png)

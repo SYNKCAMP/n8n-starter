@@ -16,11 +16,11 @@ Pick one of three ways. Way 1 and way 2 use an online model with a free API key.
 
 | Way | What you need | What to know |
 |---|---|---|
-| 1. Groq (online) | A free Groq account and an API key from console.groq.com. | The free plan limits how many calls you make each minute. It is enough for this plan. |
-| 2. Google Gemini (online) | A Google account and a free API key from Google AI Studio. | The free plan limits calls each minute and each day. Google may use free-plan prompts to improve its models. |
-| 3. Ollama (only with n8n on your own laptop) | Ollama from ollama.com, the model qwen2.5:7b (4.7 GB), and about 8 GB of free memory. | Nothing leaves your laptop. Each call takes 5 to 15 seconds. Smaller models break the JSON format in chapter 11. |
+| 1. Groq (online) | A free Groq account and an API key from console.groq.com. | The free plan limits how many calls you make each minute. It is enough for this plan. You must be 18 or older to use the free API key. |
+| 2. Google Gemini (online) | A Google account and a free API key from Google AI Studio. | The free plan limits calls each minute and each day. Google may use free-plan prompts to improve its models, and people at Google may read them. You must be 18 or older to use the free API key. |
+| 3. Ollama (only with n8n on your own laptop) | Ollama from ollama.com, the model qwen2.5:7b (4.7 GB), and about 8 GB of free memory. | Under 18? Use this way, on your own laptop. Nothing leaves your laptop. Each call takes 5 to 15 seconds. Smaller models break the JSON format in chapter 11. |
 
-Check each provider’s free-plan limits on its own site before you start. The limits change. The masked message in chapter 17 is the only ticket text that reaches an online model.
+Check each provider’s free-plan limits on its own site before you start. The limits change. Until chapter 17, the workflow sends each ticket’s Topic and Message exactly as typed. Chapter 17 masks phone numbers, UTRs and emails first. Send only the made-up tickets in this plan.
 
 ### Way 1: connect Groq
 
@@ -68,7 +68,7 @@ What you see: The Model box shows Gemini Flash-Lite Latest.
 
 ![Way 2: connect Google Gemini, step 4](images/way-2-connect-google-gemini-4.png)
 
-Google retires older models for new users. Gemini 2.5 Flash, for example, fails with “no longer available to new users”. The names Flash-Lite Latest and Flash Latest always point to a current model. If a run fails with “This model is currently experiencing high demand”, fix it as for a 429 error. The note under “Run the workflow” shows how.
+Google retires older models. A retired name, such as Gemini 2.5 Flash, may fail or switch to a newer model. The names Flash-Lite Latest and Flash Latest always point to a current model. If a run fails with “This model is currently experiencing high demand”, fix it as for a 429 error. The note under “Run the workflow” shows how.
 
 ### Way 3: connect Ollama, only with n8n on your own laptop
 
@@ -88,11 +88,11 @@ What you see: The dialog says “Connection tested successfully”.
 
 What you see: The Model box shows qwen2.5:7b. If it shows “Error fetching options”, close the node and open it again.
 
-n8n runs inside Docker, where localhost means the n8n package itself, not your laptop. The address host.docker.internal reaches your laptop from inside Docker. So the default Base URL, http://localhost:11434, fails with “Couldn’t connect with these settings”.
+Inside Docker, localhost means n8n’s own container, not your laptop. The address host.docker.internal reaches your laptop. So the default Base URL, http://localhost:11434, fails with “Couldn’t connect with these settings”.
 
 ### Run the workflow
 
-**Step 1.** Open the model sub-node. Click “Add Option” and pick Sampling Temperature. It starts at 0.4. Change it to 0.2.
+**Step 1.** Open the model sub-node. Click “Add Option” and pick Sampling Temperature. It starts at 0.4 for Gemini, or 0.7 for Groq and Ollama. Change it to 0.2.
 
 What you see: The sub-node shows Sampling Temperature 0.2.
 

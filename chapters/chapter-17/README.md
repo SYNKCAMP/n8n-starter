@@ -58,7 +58,7 @@ What you see: Mask message’s output reads “My UTR is [UTR]. Call me on [PHON
 
 **Step 4.** Open the model sub-node under Classify and draft. Click JSON above the input to see the whole prompt.
 
-What you see: The line after “Human:” reads “Topic chosen: Fees · Message: My UTR is [UTR]. Call me on [PHONE] or email [EMAIL]”. The prompt shows only the topic and the masked message. No name, email or roll number reaches the model.
+What you see: The line after “Human:” reads “Topic chosen: Fees · Message: My UTR is [UTR]. Call me on [PHONE] or email [EMAIL]”. The prompt shows only the topic and the masked message. It has no name or roll number field. A student can still type a name or roll number into the message. Masking doesn’t catch those.
 
 ![Add Mask message, step 4](images/add-mask-message-4.png)
 

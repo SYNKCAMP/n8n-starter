@@ -92,8 +92,8 @@ What you see: Repeat? sends the item down the true output. The run ends at Mark 
 
 **Step 4.** Open the table. Scroll right to the status and check_result columns.
 
-What you see: The second row shows status Rejected and check_result “Duplicate of GH-…” with the first row’s ID.
+What you see: The second row shows status Rejected. Its check_result says “Duplicate of” and the first row’s ID.
 
 ![Test the repeat check, step 4](images/test-the-repeat-check-4.png)
 
-Not sent yet? guards against a double approval. Test it once: open the Help desk tickets table. Find a ticket with status Drafted whose form is still waiting. Double-click its status cell, type Sent and press Enter. Then approve its form. The run stops at Not sent yet?, and no second reply is saved.
+Not sent yet? guards against a double approval. Test it once: open the Help desk tickets table. Find a ticket with status Waiting for approval. Its approval form is still open. Double-click its status cell, type Sent and press Enter. Then approve its form. The run stops at Not sent yet?, and no second reply is saved.

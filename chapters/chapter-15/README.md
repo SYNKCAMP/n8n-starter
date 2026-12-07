@@ -40,7 +40,7 @@ What you see: Both show Retry On Fail off.
 
 **Step 1.** Open the model sub-node under Classify and draft. Hover over Model and click Expression above the box. The box now holds the model’s name. Select it all and type a name that doesn’t exist, such as wrong-model.
 
-What you see: The Model box shows wrong-model. A red warning icon says the value is not supported. The run still goes ahead.
+What you see: The Model box shows wrong-model. A red warning icon says the value is not supported. You can still run the workflow.
 
 ![See a permanent error, step 1](images/see-a-permanent-error-1.png)
 

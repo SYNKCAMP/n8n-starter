@@ -17,7 +17,9 @@ Add the If node with the shape checks and the policy check. Then save each passe
 | Category | {{ ['Fees','Hostel','Exams','IT account','Scholarship','Other'].includes($json.output.category) }} | Boolean: is true | Nothing |
 | Summary | {{ $json.output.summary }} | String: is not empty | Nothing |
 | Draft length | {{ $json.output.draft_reply.split(' ').length }} | Number: is less than | 120 |
-| Banned phrases | {{ $json.output.draft_reply.toLowerCase() }} | String: does not match regex | refund[^.]*approved\|waived\|(send\|share) your (otp\|password)\|full bank account |
+| Banned phrases | {{ $json.output.draft_reply.toLowerCase() }} | String: does not match regex | refund[^.]*approved\|approved[^.]*refund\|been approved\|will be refunded\|waived\|(?<!(never\|not\|n't\|n’t) )(send\|share\|reply with) (your\|the) (otp\|password)\|full bank account |
+
+The last row uses a regex (regular expression): a text pattern that n8n looks for in the draft. A `|` sign separates two banned phrases. `[^.]*` stands for any text up to the next full stop. So “refund” and “approved” must be in the same sentence. The part that starts with `(?<!` skips a phrase that comes right after “never”, “not” or “n’t”. So “Never share your OTP” passes, but “Please share your OTP” fails.
 
 ### Add Check draft
 
@@ -32,6 +34,8 @@ What you see: The If node opens with one empty condition: value1, “is equal to
 What you see: The node lists four conditions joined by AND.
 
 ![Add Check draft, step 2](images/add-check-draft-2.png)
+
+The screenshot shows an older banned-phrases rule. Type the rule from the table above.
 
 **Step 3.** Click the node name at the top of the panel. Type Check draft and press Enter. Close the node and click Execute under the canvas.
 

@@ -52,7 +52,7 @@ What you see: Urgent? sends the item down the true output. The row shows Needs a
 
 ![Add Needs a person, step 3](images/add-needs-a-person-3.png)
 
-Ananya opens the ticket table each morning and filters status Needs a person. A college server could also email her from this point.
+Ananya opens the ticket table and filters status Needs a person. This plan sends no alert. Greenhill’s policy says a person acts on an urgent ticket within 1 hour. So someone must check the queue every hour. A real help desk adds an email or chat alert at this point.
 
 ### Make the error log
 
@@ -114,9 +114,9 @@ What you see: A row shows Greenhill help desk, Classify and draft, the error mes
 
 ![Test the error workflow, step 3](images/test-the-error-workflow-3.png)
 
-**Step 4.** Set the model back and publish again. Open the Help desk tickets table. Double-click the failed ticket’s status cell, type Rejected and press Enter.
+**Step 4.** Set the model back and publish again. Open the Help desk tickets table. Tick the failed ticket’s row, click Delete, and confirm.
 
-What you see: The Publish button loses its yellow dot. If the student sends the same request again, it won’t count as a repeat.
+What you see: The Publish button loses its yellow dot. The failed row is gone. If the student sends the same request again, the repeat check lets it through.
 
 ![Test the error workflow, step 4](images/test-the-error-workflow-4.png)
 

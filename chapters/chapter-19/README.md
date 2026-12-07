@@ -8,7 +8,7 @@ When a step points to a table “above”, that table is in the same chapter of 
 
 ## Build it: a small feedback summary
 
-Build a separate workflow that finds themes in 10 replies, in batches of 5. The same steps work for 180 replies with batches of 30.
+Build a separate workflow that finds themes in 10 replies, in batches of 5. The same steps work for 180 replies with batches of 30. This small build has no quote check, structured output or masking. The sections above describe them for a full version.
 
 **The 10 sample replies in course_feedback.csv**
 

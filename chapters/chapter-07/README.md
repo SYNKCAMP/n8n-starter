@@ -34,6 +34,8 @@ n8n keeps small tables of its own, called data tables. A data table works like a
 | reply | String | Chapter 14 | The reply as the student gets it. |
 | sent_at | String | Chapter 14 | The time the reply was saved as sent. |
 
+String means text. Boolean means true or false.
+
 ### Make the table
 
 **Step 1.** Go to the Overview page and open the Data tables tab. Click “Create data table”.
@@ -86,7 +88,7 @@ What you see: n8n adds the closing }} by itself. The preview reads “GH-[filled
 
 **Step 4.** Drag each form field from the input panel onto its column: Full name onto name, College email onto email, and so on.
 
-What you see: The boxes show expressions such as {{ $json.Topic }}. A name with a space shows as {{ $json['Full name'] }}. The preview under each box shows Rohan’s value.
+What you see: The boxes show expressions such as {{ $json.Topic }}. A name with a space shows as {{ $json['Full name'] }}. The preview under each box shows Rohan’s value. n8n writes single quotes. Single and double quotes both work.
 
 ![Add the Add ticket row node, step 4](images/add-the-add-ticket-row-node-4.png)
 
@@ -108,6 +110,6 @@ What you see: Row 1 shows a ticket ID such as GH-2 and Rohan’s answers. Scroll
 
 ![Add the Add ticket row node, step 7](images/add-the-add-ticket-row-node-7.png)
 
-Remove the urgent_ai box in this node. A Boolean column gets a switch that is off. Without the fix, the node writes false before the AI step runs.
+Remove the urgent_ai box in this node. A Boolean (true or false) column gets a switch that is off. Without the fix, the node writes false before the AI step runs.
 
 Your ticket ID shows your own run number, such as GH-7, not GH-1041. Every test run adds a row. Add ticket row passes the new row on, with lowercase names such as topic. Later nodes read {{ $json.topic }}, not {{ $json.Topic }}.

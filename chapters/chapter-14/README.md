@@ -141,7 +141,7 @@ What you see: A rejected draft ends with status Rejected.
 
 ![Add the nodes after the answer, step 5](images/add-the-nodes-after-the-answer-5.png)
 
-**Step 6.** On the false output of Answered?, add one more Update row(s) node. Keep only status and set it to No answer in 4 hours. Rename it Mark no answer. If nodes sit on top of each other, click the brush icon (Tidy up) at the bottom left.
+**Step 6.** On the false output of Answered?, add one more Update row(s) node, matched on ticket_id from Read the ticket. Keep only status and set it to No answer in 4 hours. Rename it Mark no answer. If nodes sit on top of each other, click the brush icon (Tidy up) at the bottom left.
 
 What you see: Every way out of the approval step now ends in a node.
 
@@ -201,7 +201,7 @@ What you see: The newest row shows status Waiting for approval and an approval_l
 
 **Step 3.** Copy the whole approval_link into a new tab. It ends with a long signature. A link with part of it missing shows “Invalid Form Link”.
 
-What you see: The approval form opens: “Approve reply for GH-…”, with the summary, the draft, Decision and Your name.
+What you see: The approval form opens. Its title is “Approve reply for” and the ticket ID. It shows the summary, the draft, Decision and Your name.
 
 ![Approve Rohan’s reply, step 3](images/approve-rohan-s-reply-3.png)
 
@@ -219,7 +219,7 @@ What you see: The row shows status Sent, decided_by Sunil Patil, a sent_at time,
 
 Send reply doesn’t email anyone in this plan. It builds the reply text, and Mark as sent saves it in the reply column. A college server would put an email node here, set up with the college’s mail account.
 
-When the wait runs out, Ask office to approve passes on the ticket’s row without a Decision. Answered? sends it to Mark no answer. Test this once: set the limit to 1 minute, run, and don’t answer. Within about two minutes, the row shows No answer in 4 hours. Set the limit back to 4 hours.
+When the wait runs out, Ask office to approve passes on the ticket’s row without a Decision. Answered? sends it to Mark no answer. Test this once: set Amount to 1 and Unit to Minutes, run, and don’t answer. Within about two minutes, the row shows No answer in 4 hours. Then set Amount back to 4 and Unit back to Hours.
 
 The approval form has no box for edits. If a draft needs a change, the office picks Reject. Ananya then writes the reply by hand, or fixes the prompt template.
 

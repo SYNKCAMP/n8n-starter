@@ -88,7 +88,7 @@ What you see: The editor shows the starter’s folders on the left and its READM
 
 **Step 4.** Wait while the start script downloads and starts n8n. The TERMINAL panel at the bottom says “Running postStartCommand…”.
 
-What you see: After 1 to 5 minutes, the terminal says “Done”. A new tab opens by itself with the page “Set up owner account”. If that tab shows an error page, wait a minute and reload it.
+What you see: After 3 to 5 minutes, the terminal says “n8n is ready”. A new tab opens by itself with the page “Set up owner account”. If that tab shows an error page, wait a minute and reload it.
 
 ![Open your Codespace, step 4](images/open-your-codespace-4.png)
 
@@ -147,7 +147,7 @@ The start script also changes two n8n settings that a Codespace needs. Without t
 | Stops after 120 idle minutes | n8n stops with it. Your workflows and tables stay. Open the Codespace again to go on. |
 | Deleted after 30 days without use | GitHub deletes the Codespace and your workflows with it. Export your workflows at the end of each chapter. The paragraph below this table shows how. |
 
-To export a workflow, open it. Click the … menu next to the workflow name and pick Export JSON. Your browser saves the workflow as a JSON file. The file holds the workflow only. It doesn’t hold the rows of your data tables.
+To export a workflow, open it. Click the … menu next to the workflow name and pick Export JSON. Your browser saves the workflow as a JSON file, a text file that n8n can import again. Chapter 11 explains the format. The file holds the workflow only. It doesn’t hold the rows of your data tables. To keep the rows, open each data table and download it as a CSV file.
 
 ### Stop your Codespace and come back later
 
@@ -169,7 +169,7 @@ What you see: Your workflows and tables are all there. If n8n asks you to sign i
 
 ![Stop your Codespace and come back later, step 3](images/stop-your-codespace-and-come-back-later-3.png)
 
-The owner account lives in your n8n only. n8n doesn’t send it anywhere. If you forget the password, you can reset n8n from the terminal. The n8n docs on user management show how.
+The owner account lives in your n8n only. n8n doesn’t send it anywhere. If you forget the password, run `docker exec -it n8n n8n user-management:reset` in the terminal. This removes the owner account, so you set it up again. Your workflows stay.
 
 Prefer your own computer? You can run the same n8n in Docker Desktop instead, with about 4 GB of free memory and 3 GB of disk. Install Docker Desktop from docker.com. Then paste the command below into a terminal and open http://localhost:5678. Only this path can use Ollama, the offline model in chapter 10.
 

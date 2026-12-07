@@ -8,7 +8,7 @@ When a step points to a table “above”, that table is in the same chapter of 
 
 ## Build it: rules for labels and urgent tickets
 
-Add three rules to the system message. Then test the step on two hard tickets.
+Add seven sentences to the end of the system message. Then test the step on two hard tickets.
 
 **Add these sentences to the end of the System chat message**
 
