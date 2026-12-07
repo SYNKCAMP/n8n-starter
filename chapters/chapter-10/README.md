@@ -10,7 +10,7 @@ When a step points to a table “above”, that table is in the same chapter of 
 
 Connect a chat model to Classify and draft. Then run the whole workflow on Rohan’s request.
 
-Pick one of three ways. Way 1 and way 2 use an online model with a free API key. An API key is a secret code that lets your n8n use the provider’s model. Way 3 runs a model on your own laptop, with no key. It works only with n8n in Docker Desktop on that laptop, the optional path in chapter 5. A Codespace is too small to run a model.
+Pick one of three ways. Way 1 and way 2 use an online model with a free API key. An API key is a secret code that lets your n8n use the provider’s model. Way 3 runs a model on your own laptop, with no key. It works only with n8n in Docker Desktop on that laptop. Chapter 5 shows how to start n8n that way. A Codespace is too small to run a model.
 
 **Three ways to connect a model**
 
@@ -24,7 +24,7 @@ Check each provider’s free-plan limits on its own site before you start. The l
 
 ### Way 1: connect Groq
 
-**Step 1.** Sign in at console.groq.com. Open API Keys, create a key, and copy it.
+**Step 1.** Sign in at console.groq.com. If you have no Groq account, create a free one there first. Then open API Keys, create a key, and copy it.
 
 What you see: Groq shows the key once. Keep it somewhere safe.
 

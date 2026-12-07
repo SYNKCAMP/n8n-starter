@@ -171,12 +171,16 @@ What you see: Your workflows and tables are all there. If n8n asks you to sign i
 
 The owner account lives in your n8n only. n8n doesn’t send it anywhere. If you forget the password, run `docker exec -it n8n n8n user-management:reset` in the terminal. This removes the owner account, so you set it up again. Your workflows stay.
 
-Prefer your own computer? You can run the same n8n in Docker Desktop instead, with about 4 GB of free memory and 3 GB of disk. Install Docker Desktop from docker.com. Then paste the command below into a terminal and open http://localhost:5678. Only this path can use Ollama, the offline model in chapter 10.
+Prefer your own computer? You can run the same n8n in Docker Desktop instead, with about 4 GB of free memory and 3 GB of disk. Docker Desktop runs on Windows, Mac and Linux, but not on a Chromebook. Install it from docker.com. Then paste the command below into a terminal and open http://localhost:5678. Only this path can use Ollama, the offline model in chapter 10.
+
+Under 18? Use this path from the start, not a Codespace. The free online models in chapter 10 need you to be 18 or older. In chapter 10, you use Ollama instead. Ollama works only with n8n on your own laptop.
 
 **The command for n8n on your own computer**
 
 | Part | Text |
 |---|---|
 | Command | docker run -it --rm --name n8n -p 5678:5678 -e GENERIC_TIMEZONE="Asia/Kolkata" -e TZ="Asia/Kolkata" -e N8N_ENFORCE_SETTINGS_FILE_PERMISSIONS=true -v n8n_data:/home/node/.n8n n8nio/n8n:3.4.3 |
+
+Keep that terminal open while you work. When you finish, click in it and press Ctrl+C to stop n8n. To start n8n again, run the same command. Your workflows and tables stay, because Docker keeps them in a storage area named n8n_data.
 
 Check your setup: your n8n tab shows the empty Greenhill help desk workflow. Chapter 6 adds its first node.

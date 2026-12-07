@@ -52,7 +52,7 @@ What you see: The form shows “Request received” with a new number.
 
 **Step 3.** Open the Executions tab of Greenhill help desk.
 
-What you see: Eight runs show, and each one succeeded.
+What you see: The eight newest runs show at the top, and each one says Succeeded. Your older test runs show below them. Some of those say Error, such as the failed run from chapter 18.
 
 ![Send the eight tickets, step 3](images/send-the-eight-tickets-3.png)
 
